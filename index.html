@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princess Chua Portfolio</title>
+<meta name="description" content="Princess Bernadeth Chua: Tourism Management graduate with hotel front desk and financial services experience, based in Manila.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12081F;--panel:#1B0F31;--line:#3A2166;--chipbg:#2A1550;--violet:#8A47F5;--lilac:#C58BFF;--peach:#FFB48F;--text:#F3EAFE;--muted:#CDBDE6;--mono:'JetBrains Mono',monospace;--disp:'Bricolage Grotesque',sans-serif;--serif:'Instrument Serif',serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:#D9BCFF;text-decoration:none}a:hover{color:var(--peach)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.o1{top:-200px;right:-160px;width:720px;height:720px;background:radial-gradient(circle,rgba(139,66,255,.55),rgba(139,66,255,0) 68%)}
+.o2{top:900px;left:-240px;width:620px;height:620px;background:radial-gradient(circle,rgba(255,150,110,.16),rgba(255,150,110,0) 68%);animation-duration:18s}
+.o3{top:2100px;right:-220px;width:640px;height:640px;background:radial-gradient(circle,rgba(139,66,255,.35),rgba(139,66,255,0) 68%);animation-duration:16s}
+.wrap{position:relative;max-width:1160px;margin:0 auto;padding:0 24px}
+.topbar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:28px 0}
+.logo{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--text)}.logo span{color:var(--peach)}
+.nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500}
+.nav a{position:relative;padding:4px 0;color:#E3CCFF}
+.nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--peach);transition:width .3s}
+.nav a:hover::after{width:100%}.nav a:hover{color:#fff}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 0 56px}
+.hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.badge{align-self:flex-start;display:flex;align-items:center;gap:10px;border:1px solid #5B2FA3;background:rgba(124,58,237,.18);color:#E3CCFF;border-radius:999px;padding:8px 16px;font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--peach);animation:pulse 1.8s ease-out infinite}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--lilac)}
+.lead{margin:0;font-size:21px;line-height:1.55;color:var(--muted);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;padding-top:8px}
+.btn{font-size:16px;padding:16px 28px;border-radius:999px;transition:transform .25s,box-shadow .25s,color .3s,border-color .3s,background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px rgba(197,139,255,.7)}
+.btn.p{color:#12081F;font-weight:700;background:linear-gradient(var(--peach),var(--peach)) no-repeat 0 0/0% 100% var(--lilac);transition:background-size .45s,transform .25s,box-shadow .25s}
+.btn.p:hover{background-size:100% 100%;color:#12081F}
+.btn.g{border:1px solid #6B3FBC;color:var(--text);font-weight:500}.btn.g:hover{border-color:var(--lilac);background:rgba(197,139,255,.14);color:var(--text)}
+.keys{flex:0 1 440px;min-width:300px;height:540px;position:relative}
+.photo{position:absolute;top:0;right:0;width:360px;max-width:84%;aspect-ratio:3/4;border-radius:220px 220px 28px 28px;overflow:hidden;background:linear-gradient(165deg,#EBDDFF,#C9A4FF);border:1px solid #9B63F0;box-shadow:0 40px 80px -30px rgba(139,66,255,.8)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;mix-blend-mode:multiply;display:block}
+.key{position:absolute;bottom:10px;left:0;width:290px;max-width:80%;height:176px;border-radius:20px;background:radial-gradient(circle at 25% 20%,#8A47F5,#3B1578 60%,#1D0B3A);border:1px solid #9B63F0;transform:rotate(-6deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);padding:18px;display:flex;flex-direction:column;justify-content:space-between;animation:bob 5s ease-in-out infinite alternate;transition:margin .5s var(--ease)}
+.keys:hover .key{margin-bottom:8px}
+.key .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#E3CCFF}
+.key .chipic{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#FFD9C2,var(--peach))}
+.key .nm{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1}
+.key .sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#FFC9AE;margin-top:6px}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.stat{flex:1 1 240px;padding:24px 28px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--disp);font-weight:800;font-size:44px;line-height:1;color:var(--lilac)}
+.stat span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#BFA9E0}
+.marq-wrap{overflow:hidden;margin-top:48px;border-top:1px solid #2F1A52;border-bottom:1px solid #2F1A52;padding:20px 0;font-family:var(--disp);font-size:20px;font-weight:500;color:#BFA6E8}
+.marq{display:flex;gap:40px;width:max-content;white-space:nowrap;animation:marq 34s linear infinite}
+.marq:hover{animation-play-state:paused}.marq i{font-style:normal;color:var(--violet)}
+section{display:flex;flex-direction:column;gap:32px;padding:80px 0 48px}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--peach);margin-bottom:12px}
+h2{margin:0;font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,48px);line-height:1.05}
+.count{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#BFA9E0}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .25s;background:transparent;color:#E3CCFF;border:1px solid #5B2FA3}
+.pill:hover{border-color:var(--lilac)}
+.pill.on{background:var(--lilac);color:#12081F;border-color:var(--lilac)}
+.skills{display:flex;flex-wrap:wrap;gap:12px;min-height:150px;align-content:flex-start}
+.chip{background:var(--chipbg);border:1px solid var(--line);padding:12px 18px;border-radius:999px;font-size:16px;display:flex;gap:10px;align-items:center;transition:background .25s,transform .25s,color .25s;animation:rise .6s var(--ease) both}
+.chip:hover{background:#7C3AED;color:#fff;transform:translateY(-3px) scale(1.04)}
+.chip small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--peach)}
+.chip:hover small{color:#fff}
+.itin{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.stops{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.stop{text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;color:var(--text);transition:all .3s;background:var(--panel);border:1px solid var(--line)}
+.stop:hover{border-color:#A45CFF}
+.stop.on{background:var(--chipbg);border-color:var(--violet);transform:translateX(8px)}
+.stop small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--peach)}
+.stop b{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.2}
+.stop span{font-size:15px;color:#BFA9E0}
+.panel{flex:2 1 460px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.pane{display:none;flex-direction:column;gap:14px;animation:rise .7s var(--ease) both}
+.pane.on{display:flex}
+.when{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--lilac)}
+.pane h3{margin:0;font-family:var(--disp);font-size:30px;line-height:1.15}
+.org{color:var(--peach);font-weight:500;font-size:18px}
+.pane ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;color:var(--muted);line-height:1.6;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;padding-top:6px}
+.tags span{background:var(--chipbg);padding:6px 12px;border-radius:999px}
+.lbox{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px;min-height:220px}
+.lpane{display:none;flex-direction:column;gap:12px;animation:rise .7s var(--ease) both}.lpane.on{display:flex}
+.lpane h3{margin:0;font-family:var(--disp);font-size:32px;line-height:1.15}
+.tr{border-left:3px solid var(--violet);padding-left:16px;font-size:17px;line-height:1.5;color:var(--muted)}.tr b{color:var(--text)}
+.contact{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:linear-gradient(120deg,#4A1D96,#2A1060,#6B2FD0,#2A1060);background-size:250% 250%;border:1px solid #7A45D6;border-radius:32px;padding:56px;margin:48px 0 56px;animation:shine 9s ease-in-out infinite alternate}
+.contact .l{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.contact .r{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.contact h2{font-weight:800;font-size:clamp(38px,5vw,52px);line-height:1.02}.contact h2 em{color:#FFC9AE}
+.contact p{margin:0;font-size:18px;line-height:1.6;color:#E3CCFF}.contact p.s{font-size:15px;color:var(--muted)}
+.box{background:var(--bg);border-radius:16px;padding:18px 22px}
+.box .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--peach)}
+.box .v{font-size:18px;font-weight:500}.box a{color:var(--text)}.box a:hover{color:var(--peach)}
+.box.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.copy{font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:10px 18px;border-radius:999px;cursor:pointer;background:var(--lilac);color:#12081F;border:0;font-weight:500}
+footer{padding:0 0 40px;color:#8F7BB3;font-size:14px;text-align:center}
+.reveal{animation:rise .9s var(--ease) both}
+@supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes rise{from{opacity:.2;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:.25;transform:translateY(56px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-50px,40px) scale(1.12)}}
+@keyframes bob{from{transform:rotate(-6deg) translateY(-8px)}to{transform:rotate(-6deg) translateY(10px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,180,143,.7)}100%{box-shadow:0 0 0 12px rgba(255,180,143,0)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes shine{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (max-width:640px){.contact{padding:32px 24px}.panel,.lbox{padding:24px}.keys{height:480px}.nav{gap:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="position:relative;overflow:hidden">
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap">
+
+<header class="topbar">
+<a class="logo" href="#top">PBC<span>.</span></a>
+<nav class="nav"><a href="#skills">Skills</a><a href="#experience">Itinerary</a><a href="#learning">Learning</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="hero-text">
+<div class="badge reveal"><span class="dot"></span>OPEN TO WORK · MANILA</div>
+<h1 class="reveal" style="animation-delay:.12s">Service that feels like <em>check-in.</em></h1>
+<p class="lead reveal" style="animation-delay:.24s">I'm Princess Chua, a Tourism Management graduate with hotel front desk and financial services experience. I keep guests and clients looked after and the paperwork right.</p>
+<div class="btns reveal" style="animation-delay:.36s"><a class="btn p" href="#contact">Contact me</a><a class="btn g" href="#experience">View my itinerary</a></div>
+</div>
+<div class="keys reveal" style="animation-delay:.2s">
+<div class="photo"><img src="photo.jpg" alt="Portrait of Princess Bernadeth Chua" width="720" height="960"></div>
+<div class="key"><div class="top"><span>KEY CARD · 2026</span><span class="chipic"></span></div><div><div class="nm">Princess B. Chua</div><div class="sub">FRONT OFFICE · TOURISM · SALES</div></div></div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>3</b><span>ROLES, 2025 TO 2026</span></div>
+<div class="stat"><b>BS</b><span>TOURISM MANAGEMENT, 2025</span></div>
+<div class="stat"><b>3</b><span>TRAININGS AND SUMMITS</span></div>
+</div>
+
+<div class="marq-wrap" aria-hidden="true"><div class="marq">
+<span>Customer Service</span><i>✦</i><span>Front Office</span><i>✦</i><span>Account Management</span><i>✦</i><span>Loan Processing</span><i>✦</i><span>Tourism Events</span><i>✦</i><span>AI-assisted Workflows</span><i>✦</i>
+<span>Customer Service</span><i>✦</i><span>Front Office</span><i>✦</i><span>Account Management</span><i>✦</i><span>Loan Processing</span><i>✦</i><span>Tourism Events</span><i>✦</i><span>AI-assisted Workflows</span><i>✦</i>
+</div></div>
+
+<section id="skills" class="rv">
+<div class="head"><div><div class="eyebrow">01 — SKILLS</div><h2>What I can do <em>for your team.</em></h2></div><div class="count" id="count">SHOWING 28 SKILLS</div></div>
+<div class="pills" id="filters"></div>
+<div class="skills" id="skills-list"></div>
+</section>
+
+<section id="experience" class="rv">
+<div class="head"><div><div class="eyebrow">02 — ITINERARY</div><h2>Three stops, <em>one direction.</em></h2></div><div class="count">TAP A STOP TO OPEN IT</div></div>
+<div class="itin">
+<div class="stops" id="stops">
+<button type="button" class="stop on" data-pane="phil"><small>STOP 03 · 2026</small><b>Account Officer / Sales Representative</b><span>PhilLife Financial</span></button>
+<button type="button" class="stop" data-pane="hotel"><small>STOP 02 · 2025</small><b>Front Office Associate</b><span>Hotel Sentro Legazpi</span></button>
+<button type="button" class="stop" data-pane="dot"><small>STOP 01 · 2025</small><b>Tourism Intern</b><span>Department of Tourism Region V</span></button>
+</div>
+<div class="panel">
+<div class="pane on" id="phil"><div class="when">JAN – JUN 2026 · LEGAZPI CITY, ALBAY</div><h3>Account Officer / Sales Representative</h3><div class="org">PhilLife Financial</div>
+<ul><li>Advised educators and institutional partners on financial products and processed loan applications under strict documentation requirements.</li><li>Managed client accounts, tracked sales performance and supported marketing outreach to grow client engagement.</li></ul>
+<div class="tags"><span>Loan processing</span><span>Client accounts</span><span>Sales tracking</span></div></div>
+<div class="pane" id="hotel"><div class="when">JUN – OCT 2025 · LEGAZPI CITY, ALBAY</div><h3>Front Office Associate</h3><div class="org">Hotel Sentro Legazpi</div>
+<ul><li>Welcomed guests with courteous service and resolved inquiries and operational issues as they came up.</li><li>Worked with housekeeping and administrative teams to keep check-ins and daily operations running smoothly.</li><li>Kept accurate front desk records, room inventory, billing details and payment processing.</li></ul>
+<div class="tags"><span>Guest service</span><span>Room inventory</span><span>Billing and payments</span></div></div>
+<div class="pane" id="dot"><div class="when">FEB – MAY 2025 · LEGAZPI CITY, ALBAY</div><h3>Tourism Intern</h3><div class="org">Department of Tourism (DOT) Region V</div>
+<ul><li>Supported regional tourism campaigns and event logistics.</li><li>Tracked marketing expenses and handled administrative work for the regional office.</li></ul>
+<div class="tags"><span>Event logistics</span><span>Campaign support</span><span>Expense tracking</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="learning" class="rv">
+<div><div class="eyebrow">03 — LEARNING</div><h2>Trained for the <em>industry.</em></h2></div>
+<div class="pills" id="tabs"><button type="button" class="pill on" data-lp="edu">Education</button><button type="button" class="pill" data-lp="train">Trainings</button></div>
+<div class="lbox">
+<div class="lpane on" id="edu"><div class="when">2022 – 2025</div><h3>Bachelor of Science in Tourism Management</h3><div style="font-size:18px;color:var(--muted)">Sorsogon State University, Sorsogon, Philippines</div></div>
+<div class="lpane" id="train" style="gap:16px">
+<div class="tr"><b>Filipino Brand of Service Excellence Training</b><br>Department of Tourism Region V · 2024</div>
+<div class="tr"><b>National Tourism and Hospitality Summit</b><br>Albay Astrodome · 2024</div>
+<div class="tr"><b>National Tourism Convention and Skills Olympics</b><br>Albay Astrodome, Legazpi City · 2023</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="padding:48px 0 0">
+<div class="contact rv">
+<div class="l"><div class="eyebrow" style="color:#FFC9AE;margin:0">04 — CONCIERGE DESK</div>
+<h2>Reception is <em>open.</em></h2>
+<p>Hiring for a front office, customer service, sales or tourism role? Send a message and I will reply.</p>
+<p class="s">References from the Department of Tourism Region V and Sorsogon State University are available on request.</p></div>
+<div class="r">
+<div class="box row"><div><div class="k">EMAIL</div><a class="v" href="mailto:princesschua.work@gmail.com">princesschua.work@gmail.com</a></div><button type="button" class="copy" id="copy">Copy</button></div>
+<div class="box"><div class="k">PHONE</div><div class="v">0934 639 2206</div></div>
+<div class="box"><div class="k">BASED IN</div><div class="v">Manila, Philippines</div></div>
+</div>
+</div>
+</section>
+</main>
+<footer>© 2026 Princess Bernadeth H. Chua</footer>
+</div>
+</div>
+
+<script>
+(function(){
+var all=[["Sales","Account management"],["Sales","Client relations"],["Sales","Loan application processing"],["Sales","Sales strategy"],["Sales","Product promotion"],
+["Service","Customer service excellence"],["Service","Front office operations"],["Service","Communication"],["Service","Adaptability"],["Service","Positive decision-making"],
+["Admin","Paperwork processing"],["Admin","Data encoding"],["Admin","Document handling"],["Admin","Record management"],["Admin","Inventory systems"],["Admin","Expense tracking"],["Admin","Marketing planning"],["Admin","Organization"],
+["Tools","Microsoft Word"],["Tools","PowerPoint"],["Tools","Excel"],["Tools","Google Sheets"],["Tools","General Ledger"],["Tools","Outlook"],["Tools","Teams"],["Tools","Claude"],["Tools","ChatGPT"],["Tools","Gemini"]];
+var filters=document.getElementById('filters'),list=document.getElementById('skills-list'),count=document.getElementById('count');
+function render(f){
+  filters.querySelectorAll('.pill').forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});
+  var shown=all.filter(function(a){return f==='All'||a[0]===f});
+  list.innerHTML='';
+  shown.forEach(function(a){var s=document.createElement('span');s.className='chip';var c=document.createElement('small');c.textContent=a[0].toUpperCase();s.appendChild(c);s.appendChild(document.createTextNode(a[1]));list.appendChild(s)});
+  count.textContent='SHOWING '+shown.length+' SKILLS';
+}
+['All','Sales','Service','Admin','Tools'].forEach(function(n){var b=document.createElement('button');b.type='button';b.className='pill';b.dataset.f=n;b.textContent=n;b.addEventListener('click',function(){render(n)});filters.appendChild(b)});
+render('All');
+document.querySelectorAll('.stop').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.stop').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.pane)});
+})});
+document.querySelectorAll('[data-lp]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-lp]').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.lpane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.lp)});
+})});
+var cb=document.getElementById('copy');
+cb.addEventListener('click',function(){
+  try{navigator.clipboard.writeText('princesschua.work@gmail.com').catch(function(){})}catch(e){}
+  cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy'},2000);
+});
+})();
+</script>
+</body>
+</html>
